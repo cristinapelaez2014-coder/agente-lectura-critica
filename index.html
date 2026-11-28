@@ -18,6 +18,8 @@
   input { flex: 1; padding: 12px; border: 1px solid #ccc; border-radius: 10px; font-size: 1rem; }
   button { background: #5b3fa8; color: #fff; border: none; border-radius: 10px; padding: 0 18px; font-size: 1rem; cursor: pointer; }
   button:disabled { opacity: .5; }
+  .agente hr { border: none; border-top: 1px solid #ddd; margin: 4px 0; }
+  .agente .titulo { font-weight: bold; color: #5b3fa8; }
 </style>
 </head>
 <body>
@@ -37,10 +39,26 @@
   const boton = document.getElementById("enviar");
   const historial = [];
 
+  // Convierte el formato de Gemini (**negrita**, *cursiva*, listas, títulos) en texto bonito
+  function formatear(texto) {
+    const seguro = texto.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return seguro.split("\n").map((linea) => {
+      const l = linea.trim();
+      if (/^(\*\*\*+|---+|___+)$/.test(l)) return "<hr>";
+      let r = linea;
+      const titulo = l.match(/^#{1,6}\s+(.*)$/);
+      if (titulo) r = '<span class="titulo">' + titulo[1] + "</span>";
+      r = r.replace(/^(\s*)[*-]\s+/, "$1• ");
+      r = r.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+      r = r.replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g, "$1<i>$2</i>");
+      return r;
+    }).join("\n");
+  }
+
   function agregar(texto, rol) {
     const div = document.createElement("div");
     div.className = "msg " + rol;
-    div.textContent = texto;
+    if (rol === "agente") div.innerHTML = formatear(texto); else div.textContent = texto;
     chat.appendChild(div);
     chat.scrollTop = chat.scrollHeight;
     return div;
@@ -65,7 +83,7 @@
       });
       const datos = await r.json();
       const respuesta = datos.respuesta || ("⚠️ " + datos.error);
-      pensando.textContent = respuesta;
+      pensando.innerHTML = formatear(respuesta);
       if (datos.respuesta) historial.push({ rol: "agente", texto: respuesta });
     } catch (err) {
       pensando.textContent = "⚠️ No hay conexión. Intenta de nuevo.";
