@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profe Lectura – Simulacro de Lectura Crítica (50 preguntas)</title>
+<style>
+  :root { --morado:#5b3fa8; --morado2:#ede7fb; --verde:#2e9e5b; --rojo:#d64545; --naranja:#f29b38; --azul:#2f7dd1; --fondo:#f6f3fc; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui, "Segoe UI", Arial, sans-serif; background:var(--fondo); color:#222; line-height:1.55; }
+  header { background:linear-gradient(135deg,#5b3fa8,#8a5cf0); color:#fff; padding:22px 18px 18px; text-align:center; }
+  header h1 { margin:0; font-size:1.5rem; }
+  header p { margin:6px 0 0; opacity:.92; }
+  .datos { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:14px; }
+  .datos input { padding:10px 12px; border-radius:10px; border:none; font-size:1rem; min-width:220px; }
+  nav { position:sticky; top:0; z-index:5; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.08); padding:10px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center; }
+  nav a { text-decoration:none; padding:7px 14px; border-radius:20px; font-weight:600; font-size:.9rem; color:#fff; }
+  .n-cont { background:var(--azul); } .n-disc { background:var(--naranja); } .n-filo { background:var(--verde); }
+  #progreso { font-weight:600; color:var(--morado); font-size:.9rem; }
+  main { max-width:860px; margin:0 auto; padding:16px; }
+  .seccion-titulo { margin:28px 0 10px; padding:10px 16px; border-radius:12px; color:#fff; font-size:1.2rem; }
+  .bloque { background:#fff; border-radius:16px; padding:18px; margin:16px 0; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+  .texto { background:var(--morado2); border-left:6px solid var(--morado); border-radius:10px; padding:14px 16px; margin-bottom:14px; }
+  .texto h3 { margin:0 0 8px; color:var(--morado); }
+  .texto p { margin:8px 0; }
+  .fuente { font-size:.82rem; color:#555; font-style:italic; }
+  .etiqueta { display:inline-block; font-size:.75rem; font-weight:700; padding:3px 10px; border-radius:12px; color:#fff; margin-bottom:6px; }
+  .pregunta { border-top:1px dashed #ddd; padding:14px 0 6px; }
+  .pregunta .enunciado { font-weight:600; margin-bottom:8px; }
+  .num { display:inline-block; background:var(--morado); color:#fff; border-radius:50%; width:28px; height:28px; text-align:center; line-height:28px; font-size:.85rem; margin-right:6px; }
+  .comp { font-size:.75rem; color:#777; margin-left:4px; }
+  label.op { display:flex; gap:10px; align-items:flex-start; padding:9px 12px; margin:6px 0; border:2px solid #e3e3e3; border-radius:10px; cursor:pointer; transition:.15s; }
+  label.op:hover { border-color:var(--morado); background:#faf8ff; }
+  label.op input { margin-top:4px; accent-color:var(--morado); }
+  label.op.correcta { border-color:var(--verde); background:#e8f7ee; }
+  label.op.incorrecta { border-color:var(--rojo); background:#fdeaea; }
+  .explicacion { display:none; margin:8px 0 4px; padding:10px 12px; border-radius:10px; background:#fff8e6; border:1px solid #f3d38a; font-size:.93rem; }
+  .revisado .explicacion { display:block; }
+  table.datos-tabla { width:100%; border-collapse:collapse; background:#fff; font-size:.95rem; }
+  table.datos-tabla th, table.datos-tabla td { border:1px solid #c9bde8; padding:7px; text-align:center; }
+  table.datos-tabla th { background:var(--morado); color:#fff; }
+  table.datos-tabla tr:nth-child(even) td { background:#f6f2ff; }
+  .infografia { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; }
+  .paso { background:#fff; border-radius:12px; padding:10px; text-align:center; border:2px solid #d8c9f5; position:relative; }
+  .paso .ico { font-size:1.8rem; }
+  .paso b { display:block; color:var(--morado); }
+  .paso small { display:block; color:#444; }
+  .flecha { font-size:.8rem; color:var(--naranja); font-weight:700; }
+  .grafica { background:#fff; border-radius:10px; padding:12px; }
+  .barra-fila { display:flex; align-items:center; gap:8px; margin:8px 0; font-size:.9rem; }
+  .barra-fila span.et { width:150px; flex-shrink:0; }
+  .barra { height:24px; border-radius:6px; background:linear-gradient(90deg,#8a5cf0,#5b3fa8); color:#fff; font-size:.8rem; display:flex; align-items:center; justify-content:flex-end; padding-right:6px; }
+  .afiche { background:linear-gradient(160deg,#fff3d6,#ffe0f0); border:3px dashed var(--naranja); border-radius:16px; padding:16px; text-align:center; }
+  .afiche h4 { margin:4px 0; font-size:1.3rem; color:#c2410c; }
+  .afiche ul { text-align:left; display:inline-block; margin:8px 0; }
+  .botones { text-align:center; margin:26px 0 40px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  button { background:var(--morado); color:#fff; border:none; border-radius:12px; padding:13px 22px; font-size:1rem; font-weight:600; cursor:pointer; }
+  button.sec { background:#888; }
+  #resultado { display:none; background:#fff; border-radius:16px; padding:20px; margin:20px 0; box-shadow:0 2px 10px rgba(0,0,0,.1); text-align:center; }
+  #resultado .nota { font-size:3rem; font-weight:800; }
+  .aprobado { color:var(--verde); } .reprobado { color:var(--rojo); }
+  .resumen-tipos { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:12px; }
+  .resumen-tipos div { padding:8px 14px; border-radius:10px; color:#fff; font-weight:600; }
+  @media (max-width:560px) { .barra-fila span.et { width:105px; font-size:.8rem; } header h1 { font-size:1.25rem; } }
+  @media print { nav, .botones { display:none; } .bloque { break-inside:avoid; box-shadow:none; border:1px solid #ccc; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>📚 Profe Lectura · Simulacro de Lectura Crítica</h1>
+  <p>50 preguntas tipo ICFES (Saber 11) · Textos continuos, discontinuos y filosóficos</p>
+  <div class="datos">
+    <input id="nombre" placeholder="✏️ Nombre del estudiante">
+    <input id="grado" placeholder="🏫 Grado" style="min-width:110px">
+  </div>
+</header>
+<nav>
+  <a class="n-cont" href="#continuos">📖 Continuos</a>
+  <a class="n-disc" href="#discontinuos">📊 Discontinuos</a>
+  <a class="n-filo" href="#filosoficos">🏛️ Filosóficos</a>
+  <span id="progreso">Respondidas: 0/50</span>
+</nav>
+<main>
+  <div class="bloque" style="background:#fffbea;border:1px solid #f3d38a">
+    <b>Instrucciones:</b> lee con atención cada texto y responde las preguntas que lo acompañan. Cada pregunta tiene una sola respuesta correcta. Cuando termines, pulsa <b>«Calificar»</b> al final de la página para ver tu nota y las explicaciones.
+  </div>
+  <div id="contenido"></div>
+  <div id="resultado"></div>
+  <div class="botones">
+    <button onclick="calificar()">✅ Calificar</button>
+    <button class="sec" onclick="reiniciar()">🔄 Volver a empezar</button>
+    <button class="sec" onclick="window.print()">🖨️ Imprimir</button>
+  </div>
+</main>
+
+<script>
+const COMP = {
+  1: "Identificar y entender contenidos locales",
+  2: "Comprender cómo se articulan las partes del texto",
+  3: "Reflexionar y evaluar el contenido"
+};
+const TIPOS = {
+  cont: { nombre: "Textos continuos", color: "var(--azul)", id: "continuos", icono: "📖" },
+  disc: { nombre: "Textos discontinuos", color: "var(--naranja)", id: "discontinuos", icono: "📊" },
+  filo: { nombre: "Textos filosóficos", color: "var(--verde)", id: "filosoficos", icono: "🏛️" }
+};
+
+// En cada pregunta, la PRIMERA opción escrita es la correcta; el programa las mezcla al mostrarlas.
+const BLOQUES = [
+// ===================== TEXTOS CONTINUOS =====================
+{ tipo:"cont", etiqueta:"Cuento", texto:`
+<h3>El último viaje de la chiva</h3>
+<p>Don Arcesio manejó la chiva de la vereda El Mirador durante treinta años. Cada lunes, antes de que cantara el gallo, encendía el motor y esperaba a que los campesinos subieran sus bultos de papa y sus gallinas amarradas por las patas. Conocía a todos por su nombre y sabía quién iba al médico, quién a vender y quién a visitar a un hijo en la ciudad.</p>
+<p>La mañana en que anunciaron la nueva carretera pavimentada, Don Arcesio no dijo nada. Los jóvenes celebraron: ahora llegarían busetas modernas, con sillas acolchadas y horarios fijos. Él solo limpió con cuidado los vidrios de su chiva, como si quisiera verla mejor.</p>
+<p>El último lunes, la chiva salió llena. Nadie llevaba carga; todos querían hacer el recorrido una vez más. Doña Rosalba trajo una olla de aguapanela, y los niños escribieron con tiza, en la carrocería, la palabra «gracias». Cuando llegaron al pueblo, Don Arcesio apagó el motor y se quedó un rato en silencio. Luego sonrió:</p>
+<p>—Las carreteras cambian —dijo—, pero el camino lo hacemos nosotros.</p>
+<p class="fuente">Texto original creado con fines didácticos.</p>`,
+preguntas:[
+ { c:1, e:"Según el texto, el último lunes la chiva salió llena porque",
+   o:["los habitantes querían hacer el recorrido una vez más para despedirse.","los pasajeros llevaban mucha carga para vender en el pueblo.","las busetas nuevas todavía no habían llegado a la vereda.","Don Arcesio cobró un pasaje más barato ese día."],
+   x:"El texto lo dice de manera explícita: «Nadie llevaba carga; todos querían hacer el recorrido una vez más»." },
+ { c:1, e:"En el texto, la expresión «antes de que cantara el gallo» significa",
+   o:["muy temprano, al amanecer.","cuando los animales estaban despiertos.","al mediodía, después de la cosecha.","después de alimentar a las gallinas."],
+   x:"Es una expresión popular que indica la madrugada, pues el gallo canta al amanecer." },
+ { c:2, e:"La actitud de Don Arcesio frente al anuncio de la nueva carretera puede describirse como",
+   o:["nostálgica y serena: valora lo vivido, aunque acepta el cambio.","entusiasta, porque podría manejar una buseta moderna.","indiferente, porque nunca le gustó su trabajo.","rabiosa, porque se opuso a la construcción de la vía."],
+   x:"Don Arcesio no protesta («no dijo nada») y limpia la chiva «como si quisiera verla mejor», gesto de cariño y despedida; al final sonríe, lo que muestra aceptación." },
+ { c:3, e:"La frase final «Las carreteras cambian, pero el camino lo hacemos nosotros» sugiere que",
+   o:["los vínculos entre las personas son más importantes que los medios de transporte.","las carreteras pavimentadas son innecesarias en el campo.","los campesinos deben construir sus propias vías.","Don Arcesio seguirá manejando la chiva por la nueva carretera."],
+   x:"«Camino» se usa en sentido figurado: la comunidad y sus relaciones son lo que permanece, aunque cambien las vías." },
+ { c:3, e:"El hecho de que los niños escriban «gracias» en la carrocería cumple la función de",
+   o:["mostrar el reconocimiento de la comunidad al trabajo de Don Arcesio.","dañar la chiva antes de que la retiren.","anunciar la llegada de las nuevas busetas.","explicar por qué se construyó la carretera."],
+   x:"El gesto expresa gratitud colectiva por los treinta años de servicio del conductor." }
+]},
+{ tipo:"cont", etiqueta:"Texto expositivo", texto:`
+<h3>Los páramos: fábricas de agua</h3>
+<p>Colombia alberga cerca de la mitad de los páramos del mundo. Estos ecosistemas de alta montaña, ubicados por lo general por encima de los 3.000 metros sobre el nivel del mar, funcionan como esponjas naturales: sus suelos y plantas, como los frailejones, capturan la humedad de la niebla y la lluvia, y la liberan lentamente hacia quebradas y ríos.</p>
+<p>Gracias a este proceso, millones de personas en ciudades y zonas rurales reciben agua durante todo el año, incluso en épocas secas. Sin embargo, los páramos son frágiles. Un frailejón puede crecer apenas alrededor de un centímetro por año, de modo que un área afectada por la ganadería, los cultivos o la minería puede tardar décadas en recuperarse.</p>
+<p>Por esta razón, la protección de los páramos no es solo un asunto ambiental, sino también social: cuidar estos ecosistemas es garantizar el agua de las próximas generaciones.</p>
+<p class="fuente">Texto creado con fines didácticos.</p>`,
+preguntas:[
+ { c:2, e:"La comparación de los páramos con «esponjas naturales» se usa para explicar que",
+   o:["absorben el agua y la liberan de manera gradual.","están cubiertos de musgo suave al tacto.","se secan con facilidad en el verano.","son lugares tan húmedos que nadie puede vivir allí."],
+   x:"Igual que una esponja, el páramo retiene el agua y la suelta poco a poco hacia quebradas y ríos." },
+ { c:1, e:"Según el texto, un área de páramo dañada tarda décadas en recuperarse porque",
+   o:["plantas como el frailejón crecen muy lentamente.","la niebla desaparece cuando llega la ganadería.","la minería contamina para siempre los ríos.","en la alta montaña casi nunca llueve."],
+   x:"El texto relaciona la lenta recuperación con el crecimiento de apenas un centímetro por año del frailejón." },
+ { c:2, e:"En el segundo párrafo, la expresión «Sin embargo» introduce",
+   o:["una idea que contrasta con la anterior.","un ejemplo de lo dicho antes.","la conclusión de todo el texto.","la causa de lo que se acaba de afirmar."],
+   x:"Después de presentar los beneficios de los páramos, «sin embargo» introduce el contraste: son frágiles." },
+ { c:3, e:"El propósito principal del texto es",
+   o:["explicar la importancia de los páramos y la necesidad de protegerlos.","narrar la historia de un frailejón.","prohibir la ganadería en todo el país.","describir cómo viven las personas en las ciudades."],
+   x:"El texto expone cómo funcionan los páramos y concluye que protegerlos garantiza el agua futura." }
+]},
+{ tipo:"cont", etiqueta:"Columna de opinión", texto:`
+<h3>¿Enemigo o aliado?</h3>
+<p>Cada vez que se habla de prohibir el celular en los colegios, el debate se divide en dos bandos que parecen irreconciliables. Unos ven en el teléfono la causa de la distracción, el bajo rendimiento y hasta el matoneo. Otros lo defienden como una ventana al conocimiento. Creo que ambos tienen parte de razón, pero se equivocan al pensar que el problema es el aparato.</p>
+<p>Un celular en manos de un estudiante sin propósito es, sin duda, un distractor. Pero ese mismo celular, en una clase bien planeada, puede convertirse en diccionario, biblioteca, laboratorio o grabadora para un noticiero escolar. La diferencia no está en la herramienta, sino en la intención pedagógica que la acompaña.</p>
+<p>Prohibir es fácil; enseñar a usar es difícil. Sin embargo, si la escuela renuncia a formar ciudadanos digitales responsables, ¿quién lo hará? Las redes sociales no esperarán a que nuestros jóvenes cumplan dieciocho años para educarlos a su manera.</p>
+<p class="fuente">Columna creada con fines didácticos.</p>`,
+preguntas:[
+ { c:2, e:"La tesis que defiende el autor es que",
+   o:["el valor del celular en el aula depende del uso pedagógico que se le dé.","el celular debe prohibirse porque causa matoneo.","los estudiantes deben usar el celular libremente en clase.","las redes sociales educan mejor que la escuela."],
+   x:"El autor afirma: «La diferencia no está en la herramienta, sino en la intención pedagógica que la acompaña»." },
+ { c:3, e:"Con la frase «Prohibir es fácil; enseñar a usar es difícil», el autor busca",
+   o:["criticar a quienes eligen la solución más cómoda en lugar de la formativa.","reconocer que la prohibición es la mejor opción.","demostrar que enseñar tecnología es imposible.","pedir que se contraten más profesores de informática."],
+   x:"La frase contrapone la salida fácil (prohibir) con la responsabilidad educativa (enseñar), y el autor defiende la segunda." },
+ { c:2, e:"La afirmación final sobre las redes sociales cumple, dentro de la argumentación, la función de",
+   o:["advertir sobre una consecuencia de no actuar.","presentar un dato estadístico.","contradecir la tesis del autor.","describir cómo funcionan las redes."],
+   x:"El autor advierte que, si la escuela no educa en lo digital, las redes lo harán «a su manera»." },
+ { c:3, e:"¿Cuál de los siguientes enunciados debilitaría la tesis del autor?",
+   o:["«Un estudio mostró que la sola presencia del celular disminuye la atención, incluso cuando se usa con fines educativos.»","«En varios colegios, los proyectos con celular mejoraron la lectura.»","«Los celulares pueden servir como diccionario en clase.»","«Los jóvenes usan redes sociales desde temprana edad.»"],
+   x:"Si el celular distrae aun con buena planeación, se debilita la idea de que todo depende de la intención pedagógica." },
+ { c:1, e:"Por su intención y su estructura, el texto es",
+   o:["un texto argumentativo de opinión.","una noticia.","un instructivo.","un cuento."],
+   x:"El autor presenta una postura personal («Creo que…») y la sustenta con razones: es una columna de opinión." }
+]},
+{ tipo:"cont", etiqueta:"Fábula", texto:`
+<h3>El cóndor y el colibrí</h3>
+<p>Un cóndor, orgulloso de sus enormes alas, se burlaba del colibrí:</p>
+<p>—¿De qué te sirve volar si apenas te levantas del suelo? Yo cruzo montañas enteras sin mover una pluma.</p>
+<p>El colibrí, sin dejar de libar una flor, respondió:</p>
+<p>—Tú cruzas montañas, es verdad. Pero yo puedo quedarme quieto en el aire, volar hacia atrás y entrar donde tus alas no caben.</p>
+<p>Días después, una tormenta obligó a ambos a buscar refugio en una cueva de entrada estrecha. El colibrí entró sin dificultad; el cóndor tuvo que esperar afuera, empapado, hasta que pasó la lluvia.</p>
+<p><b>Moraleja:</b> cada quien tiene un talento distinto, y ninguno vale más por ser más grande.</p>
+<p class="fuente">Fábula original creada con fines didácticos.</p>`,
+preguntas:[
+ { c:1, e:"En la fábula, el conflicto se origina cuando",
+   o:["el cóndor menosprecia las habilidades del colibrí.","llega la tormenta a la montaña.","el colibrí ocupa la cueva del cóndor.","los dos compiten por la misma flor."],
+   x:"La historia empieza con la burla del cóndor, que desprecia el vuelo del colibrí." },
+ { c:2, e:"Dentro de la historia, la tormenta cumple la función de",
+   o:["demostrar en la práctica el valor del talento del colibrí.","castigar al colibrí por su respuesta.","mostrar que el cóndor es el más fuerte.","describir el clima de los Andes."],
+   x:"La tormenta crea una situación en la que el tamaño pequeño del colibrí se vuelve una ventaja." },
+ { c:3, e:"Los personajes de la fábula representan",
+   o:["actitudes humanas como la arrogancia y la humildad.","dos especies en peligro de extinción.","la rivalidad entre las montañas y los valles.","la vida real de las aves andinas."],
+   x:"En las fábulas, los animales encarnan comportamientos humanos para transmitir una enseñanza." },
+ { c:3, e:"¿Qué situación escolar ilustra mejor la moraleja?",
+   o:["En un trabajo en grupo, cada integrante aporta lo que mejor sabe hacer y todos se valoran.","Un estudiante gana un concurso de matemáticas.","El más alto del salón es elegido capitán del equipo.","Un estudiante se burla de otro y recibe una sanción."],
+   x:"La moraleja dice que cada talento es valioso; el trabajo en grupo donde todos aportan lo refleja." }
+]},
+{ tipo:"cont", etiqueta:"Ensayo", texto:`
+<h3>Leer para decidir</h3>
+<p>Una democracia no se sostiene solo con elecciones. Requiere ciudadanos capaces de comprender lo que leen, de distinguir un hecho de una opinión y de reconocer cuándo alguien intenta manipularlos. En tiempos en que circulan miles de mensajes por segundo, la lectura crítica deja de ser una materia escolar para convertirse en una forma de defensa.</p>
+<p>Quien no lee con atención acepta como verdadero lo primero que encuentra. Quien lee críticamente se pregunta quién escribió el texto, con qué intención y qué pruebas ofrece. Esa diferencia, aparentemente pequeña, puede definir el voto de una comunidad o la reputación de una persona.</p>
+<p>Por eso, enseñar a leer no es enseñar a descifrar letras: es enseñar a pensar con libertad.</p>
+<p class="fuente">Ensayo breve creado con fines didácticos.</p>`,
+preguntas:[
+ { c:1, e:"Según el autor, la lectura crítica se convierte en «una forma de defensa» porque",
+   o:["protege a los ciudadanos de la manipulación.","permite ganar las elecciones.","evita tener que leer tantos mensajes.","reemplaza la educación escolar."],
+   x:"El texto relaciona la lectura crítica con reconocer «cuándo alguien intenta manipularlos»." },
+ { c:2, e:"¿Qué relación hay entre el primer y el segundo párrafo?",
+   o:["El segundo explica en qué consiste la diferencia entre leer con y sin sentido crítico.","El segundo contradice lo afirmado en el primero.","El segundo cambia por completo de tema.","El segundo narra una anécdota personal del autor."],
+   x:"El primer párrafo plantea la idea; el segundo la desarrolla contrastando los dos tipos de lector." },
+ { c:3, e:"¿Cuál de los siguientes enunciados del texto expresa una opinión y no un hecho?",
+   o:["«Enseñar a leer […] es enseñar a pensar con libertad.»","«Circulan miles de mensajes por segundo.»","«Una democracia realiza elecciones.»","«Los textos tienen un autor.»"],
+   x:"Es una valoración del autor sobre el sentido de la enseñanza; no es un dato verificable." },
+ { c:2, e:"Las preguntas del lector crítico («quién escribió el texto, con qué intención y qué pruebas ofrece») se refieren a",
+   o:["la fuente, el propósito y el sustento de la información.","la ortografía y la puntuación del texto.","la extensión del texto.","el estilo literario del autor."],
+   x:"Quién = fuente; con qué intención = propósito; qué pruebas = sustento o validez." }
+]},
+// ===================== TEXTOS DISCONTINUOS =====================
+{ tipo:"disc", etiqueta:"Tabla", texto:`
+<h3>¿Cuántos libros leíste por gusto el último año?</h3>
+<p>Encuesta aplicada a 200 estudiantes de una institución educativa rural.</p>
+<table class="datos-tabla">
+<tr><th>Grado</th><th>0 libros</th><th>1–2 libros</th><th>3–5 libros</th><th>Más de 5</th><th>Total</th></tr>
+<tr><td>8.°</td><td>20</td><td>21</td><td>6</td><td>3</td><td>50</td></tr>
+<tr><td>9.°</td><td>18</td><td>22</td><td>7</td><td>3</td><td>50</td></tr>
+<tr><td>10.°</td><td>12</td><td>24</td><td>10</td><td>4</td><td>50</td></tr>
+<tr><td>11.°</td><td>8</td><td>20</td><td>15</td><td>7</td><td>50</td></tr>
+<tr><td><b>Total</b></td><td><b>58</b></td><td><b>87</b></td><td><b>38</b></td><td><b>17</b></td><td><b>200</b></td></tr>
+</table>
+<p class="fuente">Datos ficticios con fines didácticos.</p>`,
+preguntas:[
+ { c:1, e:"Según la tabla, ¿qué grado tiene más estudiantes que no leyeron ningún libro por gusto?",
+   o:["8.°","9.°","10.°","11.°"],
+   x:"En la columna «0 libros», 8.° tiene 20 estudiantes, el número más alto." },
+ { c:2, e:"¿Qué conclusión se apoya en los datos de la tabla?",
+   o:["A medida que aumenta el grado, disminuye el número de estudiantes que no leen ningún libro.","Los estudiantes de 11.° leen menos que los de 8.°.","La mayoría de los estudiantes lee más de cinco libros al año.","Todos los grados obtuvieron los mismos resultados."],
+   x:"La columna «0 libros» baja de 20 (8.°) a 18, 12 y 8 (11.°)." },
+ { c:1, e:"¿En qué categoría se ubica el mayor número de estudiantes en total?",
+   o:["1–2 libros","0 libros","3–5 libros","Más de 5 libros"],
+   x:"La fila «Total» muestra 87 estudiantes en «1–2 libros», el valor más alto." },
+ { c:3, e:"Un estudiante afirma: «Los de 11.° leen más porque tienen mejores profesores». Esta afirmación",
+   o:["no puede comprobarse con la tabla, porque ella no informa sobre las causas.","se demuestra claramente con los datos de la tabla.","es falsa, porque 11.° es el grado que menos lee.","se confirma con la nota de la fuente."],
+   x:"La tabla muestra cantidades, pero no explica las razones; atribuir una causa sería una inferencia sin sustento." }
+]},
+{ tipo:"disc", etiqueta:"Infografía", texto:`
+<h3>Del grano a la taza: el camino del café</h3>
+<div class="infografia">
+  <div class="paso"><div class="ico">🌱</div><b>1. Siembra</b><small>Las plántulas pasan del germinador al almácigo y luego al lote.</small></div>
+  <div class="paso"><div class="ico">🍒</div><b>2. Cosecha</b><small>Recolección manual de los granos maduros (cereza roja).</small></div>
+  <div class="paso"><div class="ico">⚙️</div><b>3. Despulpado</b><small>Se retira la pulpa el mismo día de la cosecha.</small></div>
+  <div class="paso"><div class="ico">💧</div><b>4. Fermentación y lavado</b><small>Entre 12 y 18 horas para retirar el mucílago.</small></div>
+  <div class="paso"><div class="ico">☀️</div><b>5. Secado</b><small>Al sol o en secador, hasta cerca del 11 % de humedad.</small></div>
+  <div class="paso"><div class="ico">☕</div><b>6. Trilla y tostión</b><small>Se retira el pergamino y se tuesta el grano.</small></div>
+</div>
+<p class="flecha">➜ Sigue el orden de los números ➜</p>
+<p class="fuente">Información simplificada con fines didácticos.</p>`,
+preguntas:[
+ { c:1, e:"Según la infografía, el paso que sigue inmediatamente al despulpado es",
+   o:["la fermentación y el lavado.","el secado.","la cosecha.","la trilla y la tostión."],
+   x:"El despulpado es el paso 3; el paso 4 es la fermentación y el lavado." },
+ { c:2, e:"La información de la infografía está organizada principalmente",
+   o:["según el orden cronológico de las etapas del proceso.","según la importancia económica de cada etapa.","según las regiones cafeteras del país.","comparando ventajas y desventajas."],
+   x:"Los pasos están numerados del 1 al 6, en el orden en que ocurren." },
+ { c:3, e:"Si un caficultor seca el grano solo hasta el 20 % de humedad, puede inferirse que",
+   o:["no alcanzó el nivel de secado indicado en la infografía.","siguió correctamente todo el proceso.","se saltó la etapa de cosecha.","podrá tostar el café más rápido."],
+   x:"La infografía indica secar hasta cerca del 11 %; un 20 % significa que el grano sigue demasiado húmedo." },
+ { c:2, e:"Los íconos, los números y la flecha de la infografía cumplen la función de",
+   o:["guiar al lector en la secuencia del proceso.","adornar sin aportar información.","indicar el precio del café.","mostrar la opinión del autor sobre el café."],
+   x:"Los elementos gráficos ayudan a seguir el orden y a reconocer cada etapa." }
+]},
+{ tipo:"disc", etiqueta:"Gráfica de barras", texto:`
+<h3>Horas promedio al día que dedican los estudiantes de grado 11 a cada actividad</h3>
+<div class="grafica">
+  <div class="barra-fila"><span class="et">📱 Redes sociales</span><div class="barra" style="width:70%">3,5 h</div></div>
+  <div class="barra-fila"><span class="et">🌾 Labores del campo y del hogar</span><div class="barra" style="width:50%">2,5 h</div></div>
+  <div class="barra-fila"><span class="et">📝 Tareas y estudio</span><div class="barra" style="width:30%">1,5 h</div></div>
+  <div class="barra-fila"><span class="et">⚽ Deporte</span><div class="barra" style="width:20%">1 h</div></div>
+  <div class="barra-fila"><span class="et">📚 Lectura por gusto</span><div class="barra" style="width:10%">0,5</div></div>
+</div>
+<p class="fuente">Datos ficticios con fines didácticos.</p>`,
+preguntas:[
+ { c:1, e:"Según la gráfica, ¿a qué actividad dedican más tiempo los estudiantes?",
+   o:["Redes sociales","Labores del campo y del hogar","Tareas y estudio","Deporte"],
+   x:"La barra más larga corresponde a redes sociales, con 3,5 horas." },
+ { c:2, e:"El tiempo dedicado a las redes sociales es aproximadamente cuántas veces el tiempo dedicado a la lectura por gusto",
+   o:["7 veces","2 veces","3 veces","5 veces"],
+   x:"3,5 ÷ 0,5 = 7." },
+ { c:3, e:"¿Cuál de las siguientes afirmaciones NO puede deducirse de la gráfica?",
+   o:["Las redes sociales hacen que los estudiantes saquen malas notas.","Los estudiantes dedican más tiempo al estudio que a la lectura por gusto.","Dedican más tiempo a las labores del campo y del hogar que al deporte.","La lectura por gusto es la actividad a la que menos tiempo dedican."],
+   x:"La gráfica no da información sobre las notas; relacionarlas con las redes sería una inferencia sin sustento." },
+ { c:3, e:"¿Qué título sería adecuado para un artículo que use esta gráfica?",
+   o:["«El tiempo de los jóvenes: mucha pantalla y poca lectura»","«Los jóvenes ya no trabajan en el campo»","«El deporte, la actividad favorita de los jóvenes»","«Las redes sociales mejoran el estudio»"],
+   x:"Es el único título coherente con los datos: las redes ocupan más tiempo y la lectura, el menor." }
+]},
+{ tipo:"disc", etiqueta:"Afiche", texto:`
+<div class="afiche">
+  <div style="font-size:2rem">📚🎉</div>
+  <h4>¡Primera Feria de la Lectura Rural!</h4>
+  <p><b>📍 Lugar:</b> polideportivo de la institución<br>
+  <b>📅 Fecha:</b> viernes 15 de mayo · 8:00 a. m. a 12:00 m.</p>
+  <ul>
+    <li>🔄 Trueque de libros: trae un libro y llévate otro.</li>
+    <li>👧 Lectura de cuentos para niños de primaria.</li>
+    <li>🎤 Concurso de coplas y décimas.</li>
+    <li>📻 Presentación del noticiero estudiantil.</li>
+  </ul>
+  <p><b>⚠️ Concurso:</b> inscríbete antes del 10 de mayo con tu director de grupo.</p>
+  <p><b>Entrada libre</b> · Organiza: Área de Lenguaje</p>
+</div>
+<p class="fuente">Afiche creado con fines didácticos.</p>`,
+preguntas:[
+ { c:1, e:"Un estudiante se acuerda el 13 de mayo de que quiere participar en el concurso de coplas. Según el afiche,",
+   o:["ya no puede participar en el concurso, porque pasó la fecha límite de inscripción.","puede inscribirse el mismo día de la feria.","debe pagar la entrada para concursar.","debe llevar un libro para inscribirse."],
+   x:"El afiche exige inscribirse antes del 10 de mayo; el 13 ya pasó ese plazo." },
+ { c:1, e:"La frase «trae un libro y llévate otro» explica",
+   o:["cómo funciona el trueque de libros.","cuánto cuesta la entrada a la feria.","quién organiza el evento.","cómo inscribirse en el concurso."],
+   x:"Describe la regla del trueque: intercambiar un libro por otro." },
+ { c:3, e:"El propósito principal del afiche es",
+   o:["invitar a la comunidad a un evento y dar la información necesaria para asistir.","narrar lo que ocurrió en una feria anterior.","explicar la historia de las coplas y las décimas.","opinar sobre la importancia de la radio escolar."],
+   x:"El afiche convoca e informa lugar, fecha, actividades y requisitos." }
+]},
+// ===================== TEXTOS FILOSÓFICOS =====================
+{ tipo:"filo", etiqueta:"Platón", texto:`
+<h3>La alegoría de la caverna</h3>
+<p>Imagina unos hombres que han vivido desde niños en una caverna, encadenados de tal forma que solo pueden mirar la pared del fondo. Detrás de ellos arde un fuego, y entre el fuego y los prisioneros pasan personas llevando objetos, cuyas sombras se proyectan en la pared. Como nunca han visto otra cosa, los prisioneros creen que esas sombras son la realidad.</p>
+<p>Si uno de ellos fuera liberado y obligado a salir, la luz del sol le lastimaría los ojos y al principio no podría ver nada. Poco a poco se acostumbraría y descubriría que lo que antes veía eran solo sombras. Si regresara a contar lo que vio, sus compañeros se burlarían de él y quizás intentarían hacerle daño, pues preferirían seguir creyendo en lo que ya conocen.</p>
+<p class="fuente">Adaptado de Platón, <i>La República</i>, libro VII.</p>`,
+preguntas:[
+ { c:2, e:"En la alegoría, las sombras de la pared representan",
+   o:["las apariencias o creencias que se toman por verdaderas sin examinarlas.","los objetos reales del mundo exterior.","el conocimiento verdadero que se alcanza con el estudio.","los recuerdos de la infancia de los prisioneros."],
+   x:"Los prisioneros creen que las sombras son la realidad porque nunca han conocido otra cosa." },
+ { c:3, e:"La salida de la caverna puede interpretarse como",
+   o:["el proceso de educación o búsqueda del conocimiento, que es difícil pero liberador.","un castigo para el prisionero más rebelde.","el abandono de la vida en comunidad.","la prueba de que el sol es peligroso."],
+   x:"Salir duele al principio (la luz lastima), pero permite descubrir la verdad: así es el aprendizaje." },
+ { c:2, e:"La reacción de los prisioneros ante el que regresa muestra que",
+   o:["las personas a menudo se resisten a cambiar sus creencias.","los prisioneros estaban felices de recibir nuevas ideas.","el liberado mintió sobre lo que vio afuera.","la caverna era un lugar más seguro que el exterior."],
+   x:"Se burlan y «preferirían seguir creyendo en lo que ya conocen»: hay resistencia al cambio." },
+ { c:3, e:"¿Cuál situación actual se parece más a la de los prisioneros de la caverna?",
+   o:["Una persona que solo se informa por las publicaciones de sus redes y cree todo sin contrastarlo.","Un estudiante que consulta varias fuentes antes de opinar.","Un científico que repite un experimento para comprobarlo.","Un lector que se pregunta quién escribió un texto."],
+   x:"Como los prisioneros, esa persona toma por real solo lo que se le muestra, sin cuestionarlo." }
+]},
+{ tipo:"filo", etiqueta:"Descartes", texto:`
+<h3>La duda como método</h3>
+<p>Desde mi infancia acepté como verdaderas muchas opiniones falsas, y todo lo que después construí sobre ellas no podía ser sino dudoso. Por eso decidí, una vez en la vida, deshacerme de todas las opiniones que había recibido y empezar de nuevo desde los fundamentos. Los sentidos a veces me engañan, y no es prudente confiar del todo en quien nos ha engañado aunque sea una vez. Sin embargo, mientras dudo de todo, hay algo de lo que no puedo dudar: que yo, que dudo, estoy pensando. Y si pienso, existo.</p>
+<p class="fuente">Adaptado de René Descartes, <i>Meditaciones metafísicas</i> y <i>Discurso del método</i>.</p>`,
+preguntas:[
+ { c:1, e:"El autor decide dudar de todas sus opiniones porque",
+   o:["muchas las aceptó sin examinarlas y podrían ser falsas.","quiere demostrar que nada existe.","sus maestros le prohibieron pensar.","los libros de su época estaban equivocados."],
+   x:"Dice que aceptó desde la infancia «muchas opiniones falsas» y que lo construido sobre ellas era dudoso." },
+ { c:2, e:"Para el autor, la única certeza que resiste a la duda es",
+   o:["que piensa y, por lo tanto, existe.","que los sentidos nunca engañan.","que el mundo exterior es real.","que todas sus opiniones son verdaderas."],
+   x:"Aunque dude de todo, no puede dudar de que está pensando: «si pienso, existo»." },
+ { c:1, e:"La expresión «no es prudente confiar del todo en quien nos ha engañado aunque sea una vez» se refiere a",
+   o:["los sentidos.","los amigos.","los maestros.","los libros."],
+   x:"La oración completa dice: «Los sentidos a veces me engañan, y no es prudente confiar…»." }
+]},
+{ tipo:"filo", etiqueta:"Aristóteles", texto:`
+<h3>La virtud como término medio</h3>
+<p>La virtud es un término medio entre dos vicios: uno por exceso y otro por defecto. Así, la valentía está entre la cobardía, que es temer demasiado, y la temeridad, que es no temer nada, ni siquiera lo que debe temerse. Del mismo modo, la generosidad se encuentra entre la tacañería y el derroche. Pero este término medio no es igual para todos ni se calcula como en las matemáticas: depende de la persona y de la situación. Por eso la virtud no se aprende solo con teoría, sino con la práctica, como se aprende a tocar un instrumento: tocándolo.</p>
+<p class="fuente">Adaptado de Aristóteles, <i>Ética a Nicómaco</i>.</p>`,
+preguntas:[
+ { c:1, e:"Según el texto, la temeridad es",
+   o:["un vicio en el que la persona no teme ni siquiera lo que debería temer.","la virtud que está entre la cobardía y el valor.","sinónimo de generosidad.","el término medio entre tacañería y derroche."],
+   x:"El texto la define como «no temer nada, ni siquiera lo que debe temerse»." },
+ { c:2, e:"Al afirmar que el término medio «no se calcula como en las matemáticas», el autor sostiene que",
+   o:["depende de las circunstancias y de cada persona.","la virtud es imposible de alcanzar.","las matemáticas no sirven para la vida.","todas las personas deben actuar igual."],
+   x:"El texto lo explica a continuación: «depende de la persona y de la situación»." },
+ { c:3, e:"La comparación con aprender a tocar un instrumento sirve para mostrar que",
+   o:["la virtud se adquiere con la práctica y el hábito.","solo los músicos pueden ser virtuosos.","la virtud se aprende leyendo teoría.","la virtud es un talento con el que se nace."],
+   x:"Así como se aprende a tocar tocando, se aprende a ser virtuoso actuando virtuosamente." }
+]},
+{ tipo:"filo", etiqueta:"Kant", texto:`
+<h3>¡Atrévete a pensar!</h3>
+<p>La Ilustración es la salida del ser humano de su minoría de edad, de la cual él mismo es culpable. Minoría de edad es la incapacidad de servirse del propio entendimiento sin la guía de otro. Uno mismo es culpable de ella cuando la causa no es la falta de inteligencia, sino la falta de decisión y de valor para pensar por cuenta propia. «¡Atrévete a usar tu propio entendimiento!»: ese es el lema de la Ilustración. Es muy cómodo ser menor de edad: si tengo un libro que piensa por mí o alguien que decide por mí, no necesito esforzarme.</p>
+<p class="fuente">Adaptado de Immanuel Kant, <i>Respuesta a la pregunta: ¿qué es la Ilustración?</i></p>`,
+preguntas:[
+ { c:1, e:"Para el autor, «minoría de edad» significa",
+   o:["no ser capaz de pensar por cuenta propia sin depender de otros.","tener menos de dieciocho años.","no haber terminado los estudios.","carecer de inteligencia desde el nacimiento."],
+   x:"El texto la define como «la incapacidad de servirse del propio entendimiento sin la guía de otro»." },
+ { c:2, e:"Según el texto, una persona es culpable de su minoría de edad cuando",
+   o:["le faltan decisión y valor para pensar por sí misma.","no tiene la inteligencia suficiente.","es menor de edad según la ley.","vive en una época sin libros."],
+   x:"Es culpable cuando la causa no es la falta de inteligencia, «sino la falta de decisión y de valor»." },
+ { c:3, e:"Si se aplicara hoy, ¿qué actitud se acerca más a la propuesta del texto?",
+   o:["Usar herramientas como la inteligencia artificial para apoyar el razonamiento, pero analizar y decidir por uno mismo.","Pedirle a una inteligencia artificial que haga la tarea y copiarla sin revisarla.","Aceptar siempre la opinión de la mayoría.","No leer nada para no dejarse influenciar."],
+   x:"El texto critica que «otro piense por mí»; usar la IA como apoyo, sin renunciar al propio juicio, es pensar por cuenta propia." }
+]}
+];
+
+// --------- Mezcla fija de opciones (misma posición siempre para cada pregunta) ---------
+function aleatorio(semilla) { let s = semilla; return () => { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+let numero = 0;
+const TODAS = [];
+BLOQUES.forEach(b => b.preguntas.forEach(p => {
+  numero++;
+  p.n = numero;
+  p.tipo = b.tipo;
+  const r = aleatorio(numero * 7919);
+  const orden = [0,1,2,3];
+  for (let i = 3; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [orden[i], orden[j]] = [orden[j], orden[i]]; }
+  p.opciones = orden.map(i => ({ texto: p.o[i], correcta: i === 0 }));
+  TODAS.push(p);
+}));
+
+// --------- Dibujar el simulacro ---------
+const cont = document.getElementById("contenido");
+let tipoActual = "";
+BLOQUES.forEach((b, bi) => {
+  if (b.tipo !== tipoActual) {
+    tipoActual = b.tipo;
+    const t = TIPOS[b.tipo];
+    cont.insertAdjacentHTML("beforeend", `<h2 class="seccion-titulo" id="${t.id}" style="background:${t.color}">${t.icono} ${t.nombre}</h2>`);
+  }
+  let html = `<div class="bloque"><span class="etiqueta" style="background:${TIPOS[b.tipo].color}">${b.etiqueta}</span><div class="texto">${b.texto}</div>`;
+  b.preguntas.forEach(p => {
+    html += `<div class="pregunta" id="p${p.n}"><div class="enunciado"><span class="num">${p.n}</span>${p.e}<span class="comp">· ${COMP[p.c]}</span></div>`;
+    p.opciones.forEach((op, i) => {
+      html += `<label class="op"><input type="radio" name="q${p.n}" value="${i}" onchange="actualizar()"> <span><b>${"ABCD"[i]}.</b> ${op.texto}</span></label>`;
+    });
+    html += `<div class="explicacion">💡 ${p.x}</div></div>`;
+  });
+  cont.insertAdjacentHTML("beforeend", html + "</div>");
+});
+
+function actualizar() {
+  const r = TODAS.filter(p => document.querySelector(`input[name=q${p.n}]:checked`)).length;
+  document.getElementById("progreso").textContent = `Respondidas: ${r}/50`;
+}
+
+function calificar() {
+  const sinResponder = TODAS.filter(p => !document.querySelector(`input[name=q${p.n}]:checked`));
+  if (sinResponder.length && !confirm(`Te faltan ${sinResponder.length} preguntas por responder. ¿Quieres calificar de todas formas?`)) return;
+  let buenas = 0;
+  const porTipo = { cont:[0,0], disc:[0,0], filo:[0,0] };
+  TODAS.forEach(p => {
+    const div = document.getElementById("p" + p.n);
+    div.classList.add("revisado");
+    const elegida = document.querySelector(`input[name=q${p.n}]:checked`);
+    porTipo[p.tipo][1]++;
+    div.querySelectorAll("label.op").forEach((lab, i) => {
+      lab.classList.remove("correcta", "incorrecta");
+      if (p.opciones[i].correcta) lab.classList.add("correcta");
+      else if (elegida && +elegida.value === i) lab.classList.add("incorrecta");
+    });
+    if (elegida && p.opciones[+elegida.value].correcta) { buenas++; porTipo[p.tipo][0]++; }
+  });
+  const nota = (1 + 4 * buenas / 50).toFixed(1);
+  const aprueba = +nota >= 3.0;
+  const nombre = document.getElementById("nombre").value.trim() || "Estudiante";
+  const grado = document.getElementById("grado").value.trim();
+  const res = document.getElementById("resultado");
+  res.style.display = "block";
+  res.innerHTML = `
+    <h2>${aprueba ? "🎉" : "💪"} Resultado de ${nombre}${grado ? " · Grado " + grado : ""}</h2>
+    <div class="nota ${aprueba ? "aprobado" : "reprobado"}">${nota.replace(".", ",")}</div>
+    <p><b>${buenas}</b> de 50 respuestas correctas · ${aprueba ? "¡Aprobado! (nota mínima 3,0)" : "Aún no alcanzas el 3,0. ¡Revisa las explicaciones y vuelve a intentarlo!"}</p>
+    <div class="resumen-tipos">
+      <div style="background:var(--azul)">📖 Continuos: ${porTipo.cont[0]}/${porTipo.cont[1]}</div>
+      <div style="background:var(--naranja)">📊 Discontinuos: ${porTipo.disc[0]}/${porTipo.disc[1]}</div>
+      <div style="background:var(--verde)">🏛️ Filosóficos: ${porTipo.filo[0]}/${porTipo.filo[1]}</div>
+    </div>
+    <p style="font-size:.9rem;color:#666;margin-top:12px">Desplázate hacia arriba: en cada pregunta verás en verde la respuesta correcta y una explicación 💡.</p>`;
+  res.scrollIntoView({ behavior: "smooth" });
+}
+
+function reiniciar() {
+  if (!confirm("¿Borrar todas las respuestas y empezar de nuevo?")) return;
+  document.querySelectorAll("input[type=radio]").forEach(i => i.checked = false);
+  document.querySelectorAll(".revisado").forEach(d => d.classList.remove("revisado"));
+  document.querySelectorAll("label.op").forEach(l => l.classList.remove("correcta", "incorrecta"));
+  document.getElementById("resultado").style.display = "none";
+  actualizar();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+</body>
+</html>
